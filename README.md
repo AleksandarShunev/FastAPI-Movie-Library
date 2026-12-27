@@ -1,0 +1,1 @@
+Movie Library API manages a catalog of movies and enriches them with aggregated rating data retrieved asynchronously from an external service in the background (OMDb). The project is  built with FastAPI as a final solo project for Telerik Academy Python Alpha program.
