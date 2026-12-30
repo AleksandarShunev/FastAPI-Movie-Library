@@ -1,3 +1,5 @@
+CREATE DATABASE movie_library_db
+CHARACTER SET utf8mb4;
 USE movie_library_db;
 
 CREATE TABLE `movies` (

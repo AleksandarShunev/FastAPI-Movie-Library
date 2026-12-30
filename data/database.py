@@ -7,11 +7,11 @@ load_dotenv()
 
 def _get_connection() -> Connection:
     return connect(
-        user=environ["USER"],
-        password=environ["PASSWORD"],
-        host=environ.get("HOST", "localhost"),
-        port=int(environ.get("PORT", "3306")),
-        database=environ["DATABASE"],
+        user=environ["DB_USER"],
+        password=environ["DB_PASSWORD"],
+        host=environ.get("DB_HOST", "localhost"),
+        port=int(environ.get("DB_PORT", "3306")),
+        database=environ["DB_DATABASE"],
     )
 
 
