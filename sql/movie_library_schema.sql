@@ -9,8 +9,8 @@ CREATE TABLE `movies` (
   release_year SMALLINT NOT NULL,
   rating       DECIMAL(3,1) DEFAULT NULL,
   PRIMARY KEY (movie_id),
-  CONSTRAINT chk_release_year CHECK (release_year BETWEEN 1888 AND 2027),
-  CONSTRAINT chk_rating CHECK (rating BETWEEN 0.0 AND 10.0)
+  CONSTRAINT chk_release_year CHECK (release_year BETWEEN 1888 AND 2030),
+  CONSTRAINT chk_rating CHECK (rating BETWEEN 1.0 AND 10.0)
 );
 
 
@@ -31,7 +31,18 @@ CREATE TABLE `users` (
 );
 
 
+INSERT INTO `roles` (role_id, role_name)
+VALUES
+  (1, 'admin'),
+  (2, 'user')
+;
 
+INSERT INTO `movies` (movie_id, title, director, release_year, rating)
+VALUES 
+  (1, 'The Prestige', 'Christopher Nolan', 2006, 8.5),
+  (2, 'Oppenheimer', 'Christopher Nolan', 2023, 8.2),
+  (3, 'Interstellar', 'Christopher Nolan', 2014, 8.7),
+  (4, 'Memento', 'Christopher Nolan', 2000, 8.4);
 
 
 
