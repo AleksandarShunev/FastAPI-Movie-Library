@@ -1,7 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, APIRouter
+from routers.movie_routers import movie_router
 
 app = FastAPI()
-
-@app.get('/')
-def get_app():
-    return "Hello World!"
+app.include_router(movie_router)

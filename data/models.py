@@ -31,3 +31,13 @@ class MovieCreate(BaseModel):
 class MovieResponse(MovieCreate):
     id: int
     rating: Rating | None = None
+
+    @classmethod
+    def from_query_result(cls, id, title, director, release_year, rating):
+        return cls(
+            id=id,
+            title=title,
+            director=director,
+            release_year=release_year,
+            rating=rating
+        )
