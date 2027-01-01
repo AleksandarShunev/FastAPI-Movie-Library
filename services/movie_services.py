@@ -1,4 +1,4 @@
-from data.models import MovieCreate, MovieResponse
+from data.models import MovieCreate, MovieResponse, MovieUpdate
 from data.database import read_query, insert_query, update_query
 from typing import Literal
 
@@ -34,7 +34,7 @@ def get_all_movies(
     where = []
     parameters = []
 
-    if search.strip():
+    if search:
         where.append('title LIKE ?')
         parameters.append(f'%{search.strip()}%')
 
@@ -57,3 +57,33 @@ def get_all_movies(
     ''', tuple(parameters))
 
     return [MovieResponse.from_query_result(*row) for row in all_movies]
+
+
+def update_movie(movie_id: int, movie_update: MovieUpdate):
+    movie = get_movie_by_id(movie_id)
+
+    if not movie: #check for a 404
+        return None
+
+    updated_fileds = movie_update.model_dump(exclude_unset=True) #stores only the sent fields and excludes the untouched ones
+
+    if updated_fileds == {}: #if there are no changes we return the original movie
+        return movie
+
+    set_pieces = []
+    parameters = []
+
+    for k, v in updated_fileds.items():
+        set_pieces.append(f"{k} = ?")
+        parameters.append(v)
+    parameters.append(movie_id)
+
+    set_sql = ", ".join(set_pieces)
+
+    update_query(f'''
+    UPDATE movies
+    SET {set_sql}
+    WHERE movie_id = ?
+    ''', tuple(parameters))
+
+    return get_movie_by_id(movie_id)

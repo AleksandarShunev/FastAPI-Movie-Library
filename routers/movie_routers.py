@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from services import movie_services
-from data.models import MovieCreate, MovieResponse
+from data.models import MovieCreate, MovieResponse, MovieUpdate
 from typing import Literal
 
 
@@ -36,3 +36,13 @@ def get_all_movies(
     all_movies = movie_services.get_all_movies(search, sort)
 
     return all_movies
+
+
+@movie_router.patch('/{movie_id}', response_model=MovieResponse)
+def update_movie(movie_id: int, movie_update: MovieUpdate):
+    movie = movie_services.update_movie(movie_id, movie_update)
+
+    if not movie:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f'Movie with ID {movie_id} was not found!')
+
+    return movie

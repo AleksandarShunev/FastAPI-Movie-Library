@@ -41,3 +41,12 @@ class MovieResponse(MovieCreate):
             release_year=release_year,
             rating=rating
         )
+
+
+class MovieUpdate(BaseModel):
+    title: NonBlankStr = None #this is intentional as this field can't be set to None
+    director: Director | None = None
+    release_year: ReleaseYear = None #this is intentional as this field can't be set to None
+
+
+    
