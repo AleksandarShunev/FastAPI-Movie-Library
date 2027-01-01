@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, status
 from services import movie_services
 from data.models import MovieCreate, MovieResponse
+from typing import Literal
 
 
 movie_router = APIRouter(prefix='/movies', tags=['Movies'])
@@ -24,3 +25,14 @@ def add_movie(movie: MovieCreate):
     new_movie = movie_services.add_movie(movie)
 
     return new_movie
+
+
+#get all movies
+@movie_router.get('', response_model=list[MovieResponse])
+def get_all_movies(
+        search: str | None = None,
+        sort: Literal["asc", "desc"]="desc"
+):
+    all_movies = movie_services.get_all_movies(search, sort)
+
+    return all_movies
