@@ -87,3 +87,17 @@ def update_movie(movie_id: int, movie_update: MovieUpdate):
     ''', tuple(parameters))
 
     return get_movie_by_id(movie_id)
+
+
+def delete_movie(movie_id: int):
+    movie = get_movie_by_id(movie_id)
+    
+    if not movie: #check for a 404
+        return False
+
+    update_query('''
+    DELETE FROM movies
+    WHERE movie_id = ?
+    ''', (movie_id,))
+
+    return True

@@ -46,3 +46,11 @@ def update_movie(movie_id: int, movie_update: MovieUpdate):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f'Movie with ID {movie_id} was not found!')
 
     return movie
+
+
+@movie_router.delete('/{movie_id}', status_code=status.HTTP_204_NO_CONTENT)
+def delete_movie(movie_id: int):
+    movie = movie_services.delete_movie(movie_id)
+
+    if movie is False:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f'Movie with ID {movie_id} was not found!')
